@@ -15,7 +15,7 @@ aws ecr get-login-password --region us-east-1 | docker login --username AWS --pa
 ```
 docker build -t 656902114881.dkr.ecr.us-east-1.amazonaws.com/roboshop/dev/mongodb:v1.0.0 .
 ```
-* Push image
+* Push Mongodb image to ecr.
 ```
 docker push 656902114881.dkr.ecr.us-east-1.amazonaws.com/roboshop/dev/mongodb:v1.0.0
 ```
