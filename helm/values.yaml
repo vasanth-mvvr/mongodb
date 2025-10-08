@@ -1,0 +1,4 @@
+deployment:
+  replicas: 1
+  imageVersion: v1.0.0
+  imageUrl:  656902114881.dkr.ecr.us-east-1.amazonaws.com/roboshop/dev/mongodb

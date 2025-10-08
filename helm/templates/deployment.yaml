@@ -1,0 +1,36 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata: 
+  name: mongodb
+  namespace: roboshop
+# Deployment lables
+  labels: 
+    component: mongodb
+    project: roboshop
+    tier: db
+
+spec: 
+  replicas: {{ .Values.deployment.replicas }}
+  selector:
+    matchLables:
+      component: mongodb
+      project: roboshop
+      tier: db
+
+# pod definition
+
+  template:
+    metadata:
+      labels:
+        component: mongodb
+        project: roboshop
+        tier: db
+
+    spec: 
+      containers:
+      - name: mongodb
+        imagePullPolicy: Always
+        image: "{{ .values.deployment.imageUrl }}:{{ .Values.deployment.imageVersion }}"
+        envFrom:
+        - configMapRef:
+            name: backend
